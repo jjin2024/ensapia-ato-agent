@@ -1,0 +1,12 @@
+{
+  "report_id": "RPT-TEST-2026-1205-001",
+  "account": "avatar_user_042",
+  "reported_at": "2026-12-05T08:30:00+09:00",
+  "report_text": "12월 5일 새벽부터 접속이 안 되고 한정판 아이템 3개가 사라졌어요.",
+  "suspected_incident_date": "2026-12-05",
+  "missing_items": [
+    {"item_id": "item-limited-starcloak", "name": "별빛 망토"},
+    {"item_id": "item-limited-mooncrown", "name": "달의 왕관"},
+    {"item_id": "item-limited-cometpet", "name": "혜성 펫"}
+  ]
+}

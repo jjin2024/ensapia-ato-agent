@@ -1,0 +1,5 @@
+{
+  "records": [
+    {"timestamp": "2026-12-05T02:16:00+09:00", "account": "avatar_user_042", "event_type": "password_changed", "ip": "198.51.100.77", "device_id": "device-test-unknown-99"}
+  ]
+}

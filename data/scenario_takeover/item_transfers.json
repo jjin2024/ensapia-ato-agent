@@ -1,0 +1,11 @@
+{
+  "records": [
+    {"timestamp": "2026-12-01T19:20:00+09:00", "item_id": "item-common-scarf", "item_name": "체크 목도리", "sender_account": "avatar_user_042", "recipient_account": "avatar_friend_017", "reason": "선물"},
+    {"timestamp": "2026-12-02T21:30:00+09:00", "item_id": "item-common-lantern", "item_name": "종이 등불", "sender_account": "avatar_user_042", "recipient_account": "avatar_trader_006", "reason": "판매"},
+    {"timestamp": "2026-12-03T18:55:00+09:00", "item_id": "item-common-badge", "item_name": "산책 배지", "sender_account": "avatar_user_042", "recipient_account": "avatar_user_042", "reason": "삭제"},
+    {"timestamp": "2026-12-04T20:45:00+09:00", "item_id": "item-common-sticker", "item_name": "구름 스티커", "sender_account": "avatar_market_003", "recipient_account": "avatar_user_042", "reason": "판매"},
+    {"timestamp": "2026-12-05T02:18:00+09:00", "item_id": "item-limited-starcloak", "item_name": "별빛 망토", "sender_account": "avatar_user_042", "recipient_account": "avatar_new_881", "reason": "선물"},
+    {"timestamp": "2026-12-05T02:19:00+09:00", "item_id": "item-limited-mooncrown", "item_name": "달의 왕관", "sender_account": "avatar_user_042", "recipient_account": "avatar_new_881", "reason": "선물"},
+    {"timestamp": "2026-12-05T02:20:00+09:00", "item_id": "item-limited-cometpet", "item_name": "혜성 펫", "sender_account": "avatar_user_042", "recipient_account": "avatar_new_881", "reason": "선물"}
+  ]
+}

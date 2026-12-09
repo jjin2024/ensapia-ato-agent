@@ -1,0 +1,7 @@
+{
+  "account": "avatar_user_042",
+  "devices": [
+    {"device_id": "device-test-seoul-01", "os": "Android 15 (test)", "first_used_date": "2026-08-14"},
+    {"device_id": "device-test-unknown-99", "os": "Windows 11 (test)", "first_used_date": "2026-12-05"}
+  ]
+}
