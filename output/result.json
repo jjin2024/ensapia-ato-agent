@@ -1,0 +1,656 @@
+{
+  "scenario": "scenario_takeover",
+  "timeline": [
+    {
+      "timestamp": "2026-12-04T20:31:00+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-04T20:31:00+09:00",
+        "account": "avatar_user_042",
+        "success": true,
+        "ip": "203.0.113.24",
+        "country_region": "대한민국 서울",
+        "device_id": "device-test-seoul-01"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T20:45:00+09:00",
+      "source": "item_transfers.json",
+      "details": {
+        "timestamp": "2026-12-04T20:45:00+09:00",
+        "item_id": "item-common-sticker",
+        "item_name": "구름 스티커",
+        "sender_account": "avatar_market_003",
+        "recipient_account": "avatar_user_042",
+        "reason": "판매"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:10:00+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:10:00+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:10:15+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:10:15+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:10:30+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:10:30+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:10:45+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:10:45+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:11:00+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:11:00+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:11:15+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:11:15+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:11:30+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:11:30+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:11:45+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:11:45+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:12:00+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:12:00+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:12:15+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:12:15+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:12:30+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:12:30+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:12:45+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:12:45+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:13:00+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:13:00+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:14:00+09:00",
+      "source": "logins.json",
+      "details": {
+        "timestamp": "2026-12-05T02:14:00+09:00",
+        "account": "avatar_user_042",
+        "success": true,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:16:00+09:00",
+      "source": "account_events.json",
+      "details": {
+        "timestamp": "2026-12-05T02:16:00+09:00",
+        "account": "avatar_user_042",
+        "event_type": "password_changed",
+        "ip": "198.51.100.77",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:18:00+09:00",
+      "source": "item_transfers.json",
+      "details": {
+        "timestamp": "2026-12-05T02:18:00+09:00",
+        "item_id": "item-limited-starcloak",
+        "item_name": "별빛 망토",
+        "sender_account": "avatar_user_042",
+        "recipient_account": "avatar_new_881",
+        "reason": "선물"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:19:00+09:00",
+      "source": "item_transfers.json",
+      "details": {
+        "timestamp": "2026-12-05T02:19:00+09:00",
+        "item_id": "item-limited-mooncrown",
+        "item_name": "달의 왕관",
+        "sender_account": "avatar_user_042",
+        "recipient_account": "avatar_new_881",
+        "reason": "선물"
+      }
+    },
+    {
+      "timestamp": "2026-12-05T02:20:00+09:00",
+      "source": "item_transfers.json",
+      "details": {
+        "timestamp": "2026-12-05T02:20:00+09:00",
+        "item_id": "item-limited-cometpet",
+        "item_name": "혜성 펫",
+        "sender_account": "avatar_user_042",
+        "recipient_account": "avatar_new_881",
+        "reason": "선물"
+      }
+    }
+  ],
+  "label": "도용",
+  "핵심 근거": [
+    {
+      "판정 조건": "30일 이력에 없는 IP·기기에서 성공 로그인",
+      "records": [
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:14:00+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:14:00+09:00",
+            "account": "avatar_user_042",
+            "success": true,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        }
+      ]
+    },
+    {
+      "판정 조건": "성공 로그인 직전 같은 IP·기기에서 로그인 실패 집중",
+      "records": [
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:10:00+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:10:00+09:00",
+            "account": "avatar_user_042",
+            "success": false,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        },
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:10:15+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:10:15+09:00",
+            "account": "avatar_user_042",
+            "success": false,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        },
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:10:30+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:10:30+09:00",
+            "account": "avatar_user_042",
+            "success": false,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        },
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:10:45+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:10:45+09:00",
+            "account": "avatar_user_042",
+            "success": false,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        },
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:11:00+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:11:00+09:00",
+            "account": "avatar_user_042",
+            "success": false,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        },
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:11:15+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:11:15+09:00",
+            "account": "avatar_user_042",
+            "success": false,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        },
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:11:30+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:11:30+09:00",
+            "account": "avatar_user_042",
+            "success": false,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        },
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:11:45+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:11:45+09:00",
+            "account": "avatar_user_042",
+            "success": false,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        },
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:12:00+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:12:00+09:00",
+            "account": "avatar_user_042",
+            "success": false,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        },
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:12:15+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:12:15+09:00",
+            "account": "avatar_user_042",
+            "success": false,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        },
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:12:30+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:12:30+09:00",
+            "account": "avatar_user_042",
+            "success": false,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        },
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:12:45+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:12:45+09:00",
+            "account": "avatar_user_042",
+            "success": false,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        },
+        {
+          "source": "logins.json",
+          "timestamp": "2026-12-05T02:13:00+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:13:00+09:00",
+            "account": "avatar_user_042",
+            "success": false,
+            "ip": "198.51.100.77",
+            "country_region": "해외 테스트 지역 A",
+            "device_id": "device-test-unknown-99"
+          }
+        }
+      ]
+    },
+    {
+      "판정 조건": "로그인 직후 신고 아이템이 다른 계정으로 이동",
+      "records": [
+        {
+          "source": "item_transfers.json",
+          "timestamp": "2026-12-05T02:18:00+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:18:00+09:00",
+            "item_id": "item-limited-starcloak",
+            "item_name": "별빛 망토",
+            "sender_account": "avatar_user_042",
+            "recipient_account": "avatar_new_881",
+            "reason": "선물"
+          }
+        },
+        {
+          "source": "item_transfers.json",
+          "timestamp": "2026-12-05T02:19:00+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:19:00+09:00",
+            "item_id": "item-limited-mooncrown",
+            "item_name": "달의 왕관",
+            "sender_account": "avatar_user_042",
+            "recipient_account": "avatar_new_881",
+            "reason": "선물"
+          }
+        },
+        {
+          "source": "item_transfers.json",
+          "timestamp": "2026-12-05T02:20:00+09:00",
+          "detail": {
+            "timestamp": "2026-12-05T02:20:00+09:00",
+            "item_id": "item-limited-cometpet",
+            "item_name": "혜성 펫",
+            "sender_account": "avatar_user_042",
+            "recipient_account": "avatar_new_881",
+            "reason": "선물"
+          }
+        }
+      ]
+    }
+  ],
+  "참고 기록": [
+    {
+      "source": "logins.json",
+      "timestamp": "2026-12-05T02:10:15+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:10:15+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "source": "logins.json",
+      "timestamp": "2026-12-05T02:10:30+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:10:30+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "source": "logins.json",
+      "timestamp": "2026-12-05T02:10:45+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:10:45+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "source": "logins.json",
+      "timestamp": "2026-12-05T02:11:00+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:11:00+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "source": "logins.json",
+      "timestamp": "2026-12-05T02:11:15+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:11:15+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "source": "logins.json",
+      "timestamp": "2026-12-05T02:11:30+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:11:30+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "source": "logins.json",
+      "timestamp": "2026-12-05T02:11:45+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:11:45+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "source": "logins.json",
+      "timestamp": "2026-12-05T02:12:00+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:12:00+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "source": "logins.json",
+      "timestamp": "2026-12-05T02:12:15+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:12:15+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "source": "logins.json",
+      "timestamp": "2026-12-05T02:12:30+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:12:30+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "source": "logins.json",
+      "timestamp": "2026-12-05T02:12:45+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:12:45+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "source": "logins.json",
+      "timestamp": "2026-12-05T02:13:00+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:13:00+09:00",
+        "account": "avatar_user_042",
+        "success": false,
+        "ip": "198.51.100.77",
+        "country_region": "해외 테스트 지역 A",
+        "device_id": "device-test-unknown-99"
+      }
+    },
+    {
+      "source": "item_transfers.json",
+      "timestamp": "2026-12-05T02:19:00+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:19:00+09:00",
+        "item_id": "item-limited-mooncrown",
+        "item_name": "달의 왕관",
+        "sender_account": "avatar_user_042",
+        "recipient_account": "avatar_new_881",
+        "reason": "선물"
+      }
+    },
+    {
+      "source": "item_transfers.json",
+      "timestamp": "2026-12-05T02:20:00+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:20:00+09:00",
+        "item_id": "item-limited-cometpet",
+        "item_name": "혜성 펫",
+        "sender_account": "avatar_user_042",
+        "recipient_account": "avatar_new_881",
+        "reason": "선물"
+      }
+    },
+    {
+      "source": "account_events.json",
+      "timestamp": "2026-12-05T02:16:00+09:00",
+      "detail": {
+        "timestamp": "2026-12-05T02:16:00+09:00",
+        "account": "avatar_user_042",
+        "event_type": "password_changed",
+        "ip": "198.51.100.77",
+        "device_id": "device-test-unknown-99"
+      }
+    }
+  ],
+  "action_plan": [
+    "계정 보호를 위해 비밀번호 재설정과 추가 인증을 안내합니다.",
+    "아이템 이동 내역과 수신 계정을 보존해 담당자가 복구 가능성을 확인하도록 합니다."
+  ],
+  "human_review": [
+    "신고자 본인 확인 후 계정 접근 및 아이템 복구 여부를 최종 결정합니다.",
+    "수신 계정과 비밀번호 변경이 신고자 승인 없이 발생했는지 확인합니다."
+  ],
+  "response_draft": "신고 내용을 확인했습니다. 계정 접근과 아이템 이동 기록을 조사 중이며, 본인 확인 후 보호 및 복구 가능성을 안내드리겠습니다."
+}
