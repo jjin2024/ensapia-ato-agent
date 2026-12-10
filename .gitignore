@@ -1,2 +1,5 @@
 .codex/hooks.json
 .env
+__pycache__/
+*.pyc
+output/
