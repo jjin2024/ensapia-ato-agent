@@ -59,7 +59,7 @@ def _format_condition(condition: dict) -> str:
         return condition["판정 조건"]
     times = [datetime.fromisoformat(row["timestamp"]) for row in records]
     first, last = min(times), max(times)
-    span = first.strftime("%H:%M") if first == last else f"{first:%H:%M}~{last:%H:%M}"
+    span = _format_span(first, last)
     details = [row["detail"] for row in records]
     source = details[0]
     if "실패 집중" in condition["판정 조건"]:
@@ -95,15 +95,21 @@ def _timeline_lines(events: list[dict]) -> list[str]:
             group = [row for row in failures if f"{row['details'].get('ip')}|{row['details'].get('device_id')}" == key]
             group_times = [datetime.fromisoformat(row["timestamp"]) for row in group]
             region = details.get("country_region", "알 수 없는 지역")
-            lines.append(f"- {min(group_times):%H:%M}~{max(group_times):%H:%M} {region}에서 로그인 실패 {len(group)}회")
+            lines.append(f"- {_format_span(min(group_times), max(group_times))} {region}에서 로그인 실패 {len(group)}회")
             emitted_failures.add(key)
         elif event["source"] == "logins.json":
             lines.append(f"- {stamp:%H:%M} {details.get('country_region', '')}에서 로그인 성공 (IP {details.get('ip')}, 기기 {details.get('device_id')})")
         elif event["source"] == "account_events.json":
-            lines.append(f"- {stamp:%H:%M} 계정 이벤트: {details.get('event_type', '기록')}")
+            event_type = {"password_changed": "비밀번호 변경"}.get(details.get("event_type"), details.get("event_type", "기록"))
+            lines.append(f"- {stamp:%H:%M} 계정 이벤트: {event_type}")
         elif event["source"] == "item_transfers.json" and details.get("sender_account"):
             lines.append(f"- {stamp:%H:%M} {details.get('item_name', details.get('item_id'))}: {details.get('sender_account')} → {details.get('recipient_account')} ({details.get('reason', '이동')})")
     return lines
+
+
+def _format_span(first: datetime, last: datetime) -> str:
+    first_minute, last_minute = first.strftime("%H:%M"), last.strftime("%H:%M")
+    return first_minute if first_minute == last_minute else f"{first_minute}~{last_minute}"
 
 
 if __name__ == "__main__":
