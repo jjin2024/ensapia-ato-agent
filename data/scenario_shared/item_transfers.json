@@ -1,0 +1,9 @@
+{
+  "records": [
+    {"timestamp": "2026-12-01T19:40:00+09:00", "item_id": "item-common-pin", "item_name": "산책 핀", "sender_account": "avatar_user_128", "recipient_account": "avatar_friend_204", "reason": "선물"},
+    {"timestamp": "2026-12-02T19:25:00+09:00", "item_id": "item-common-cup", "item_name": "종이컵 모자", "sender_account": "avatar_user_128", "recipient_account": "avatar_trader_031", "reason": "판매"},
+    {"timestamp": "2026-12-03T21:10:00+09:00", "item_id": "item-limited-ribbon", "item_name": "별 리본", "sender_account": "avatar_user_128", "recipient_account": "avatar_friend_204", "reason": "선물"},
+    {"timestamp": "2026-12-03T21:10:30+09:00", "item_id": "item-limited-orb", "item_name": "달빛 구슬", "sender_account": "avatar_user_128", "recipient_account": "avatar_friend_204", "reason": "선물"},
+    {"timestamp": "2026-12-04T08:20:00+09:00", "item_id": "item-common-leaf", "item_name": "단풍 잎사귀", "sender_account": "avatar_market_009", "recipient_account": "avatar_user_128", "reason": "판매"}
+  ]
+}

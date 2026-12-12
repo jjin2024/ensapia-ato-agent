@@ -1,0 +1,10 @@
+{
+  "report_id": "RPT-TEST-2026-1207-003",
+  "account": "avatar_user_256",
+  "reported_at": "2026-12-08T08:45:00+09:00",
+  "report_text": "아이템이 없어졌어요.",
+  "suspected_incident_date": "2026-12-07",
+  "missing_items": [
+    {"item_id": "item-limited-sunpin", "name": "해돋이 핀"}
+  ]
+}

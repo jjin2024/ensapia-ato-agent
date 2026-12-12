@@ -1,0 +1,8 @@
+{
+  "label": "오신고",
+  "decisive_evidence": [
+    {"type": "reporter_sold_missing_item", "detail": "2026-12-07 19:30 신고자 avatar_user_256가 신고된 해돋이 핀(item-limited-sunpin) 1개를 거래소 계정 avatar_market_011에 판매"},
+    {"type": "usual_ip_and_device", "detail": "2026-12-07 로그인은 30일간 15회 모두 성공한 평소 IP 192.0.2.46 및 device-test-busan-04에서 발생"}
+  ],
+  "normal_activity_context": "12월 5~8일 로그인은 모두 평소 IP와 기기에서 성공했으며, 다른 일반 아이템의 선물·판매 활동도 기록됨."
+}

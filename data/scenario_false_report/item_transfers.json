@@ -1,0 +1,7 @@
+{
+  "records": [
+    {"timestamp": "2026-12-05T19:30:00+09:00", "item_id": "item-common-shell", "item_name": "조개 브로치", "sender_account": "avatar_user_256", "recipient_account": "avatar_friend_355", "reason": "선물"},
+    {"timestamp": "2026-12-07T19:30:00+09:00", "item_id": "item-limited-sunpin", "item_name": "해돋이 핀", "sender_account": "avatar_user_256", "recipient_account": "avatar_market_011", "reason": "판매"},
+    {"timestamp": "2026-12-08T08:20:00+09:00", "item_id": "item-common-cloud", "item_name": "구름 배지", "sender_account": "avatar_market_011", "recipient_account": "avatar_user_256", "reason": "판매"}
+  ]
+}

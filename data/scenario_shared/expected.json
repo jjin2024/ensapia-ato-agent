@@ -1,0 +1,9 @@
+{
+  "label": "계정 공유 의심",
+  "decisive_evidence": [
+    {"type": "usual_ip_and_device_login", "detail": "2026-12-03 21:00 로그인 성공은 30일간 12회 성공·실패 0회인 평소 IP 203.0.113.58 및 device-test-shared-02에서 발생"},
+    {"type": "transfer_to_related_account", "detail": "2026-12-03 21:10 및 21:10:30 신고된 아이템 2개를 친구·거래 이력이 있는 avatar_friend_204에 선물"},
+    {"type": "no_new_access_pattern", "detail": "피해 추정일 로그인에 새 IP·기기나 연속 실패 기록이 없음"}
+  ],
+  "normal_activity_context": "12월 1~2일에도 평소 IP와 기기에서 성공 로그인 및 일반 아이템 선물·판매 기록이 있음."
+}

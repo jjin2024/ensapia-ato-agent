@@ -1,0 +1,7 @@
+{
+  "account": "avatar_user_256",
+  "window": {"start": "2026-11-08T00:00:00+09:00", "end": "2026-12-07T23:59:59+09:00", "description": "피해 추정일 전 30일 기준 패턴"},
+  "ip_device_access_counts": [
+    {"ip": "192.0.2.46", "country_region": "대한민국 부산", "device_id": "device-test-busan-04", "login_attempt_count": 15, "successful_login_count": 15, "failed_login_count": 0}
+  ]
+}
