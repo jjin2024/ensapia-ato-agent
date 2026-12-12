@@ -1,0 +1,7 @@
+{
+  "records": [
+    {"account": "avatar_user_128", "other_account": "avatar_friend_204", "relation_type": "친구", "start_date": "2026-07-11"},
+    {"account": "avatar_user_128", "other_account": "avatar_friend_204", "relation_type": "거래", "start_date": "2026-08-02"},
+    {"account": "avatar_user_128", "other_account": "avatar_trader_031", "relation_type": "거래", "start_date": "2026-10-19"}
+  ]
+}

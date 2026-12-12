@@ -17,7 +17,9 @@ def main() -> None:
     scenario_dir = args.scenario_dir.resolve()
     report = read_json(scenario_dir / "report.json")
     timeline = build_timeline(scenario_dir)
-    decision = judge(timeline, read_json(scenario_dir / "access_summary.json"), report)
+    relations_path = scenario_dir / "relations.json"
+    relations = read_json(relations_path) if relations_path.exists() else {"records": []}
+    decision = judge(timeline, read_json(scenario_dir / "access_summary.json"), report, relations)
     result = {"scenario": scenario_dir.name, "timeline": timeline, **decision}
     output_path = Path("output/result.json")
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -40,6 +42,9 @@ def _format_report(report: dict, timeline: list[dict], decision: dict) -> str:
         lines.append("- 판정을 확정할 핵심 근거가 부족합니다.")
     lines.extend(["", "[조치안]"])
     lines.extend(f"- {item}" for item in decision.get("action_plan", []))
+    lines.extend(["", "[다른 라벨이 아닌 이유]"])
+    lines.extend(f"- {item}" for item in decision.get("다른 라벨이 아닌 이유", []))
+    lines.extend(["", "[오판 시 확인할 로그]", f"- {decision.get('오판 시 확인할 로그', '추가 로그를 대조해 판단을 재검토합니다.')}"])
     lines.extend(["", "[사람 최종 확인 지점]"])
     lines.extend(f"- {item}" for item in decision.get("human_review", []))
     lines.extend(["", "[유저 답변 초안]", decision.get("response_draft", ""), "", "[타임라인 요약]"])
@@ -65,7 +70,8 @@ def _format_condition(condition: dict) -> str:
     if "신고 아이템" in condition["판정 조건"]:
         recipients = sorted({item.get("recipient_account", "알 수 없음") for item in details})
         names = [item.get("item_name", item.get("item_id", "아이템")) for item in details]
-        return f"{span} 신고 아이템 {len(records)}개 모두 처음 보는 계정 {', '.join(recipients)}로 이동 ({', '.join(names)})"
+        recipient_desc = "친구·거래 관계가 확인된 계정" if "관계가 확인된" in condition["판정 조건"] else "처음 보는 계정"
+        return f"{span} 신고 아이템 {len(records)}개 모두 {recipient_desc} {', '.join(recipients)}로 이동 ({', '.join(names)})"
     if "이력에 없는 IP·기기" in condition["판정 조건"]:
         return f"{span} 30일 이력에 없는 IP {source.get('ip', '정보 없음')}·처음 보는 기기 {source.get('device_id', '정보 없음')}에서 로그인 성공"
     if "실패 없이 성공 로그인" in condition["판정 조건"]:

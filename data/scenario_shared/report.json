@@ -1,0 +1,11 @@
+{
+  "report_id": "RPT-TEST-2026-1203-002",
+  "account": "avatar_user_128",
+  "reported_at": "2026-12-04T09:00:00+09:00",
+  "report_text": "아이템 2개가 사라졌어요.",
+  "suspected_incident_date": "2026-12-03",
+  "missing_items": [
+    {"item_id": "item-limited-ribbon", "name": "별 리본"},
+    {"item_id": "item-limited-orb", "name": "달빛 구슬"}
+  ]
+}
