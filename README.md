@@ -67,6 +67,7 @@
 Python 3.10 이상이 필요하며 외부 패키지는 사용하지 않습니다. 프로젝트 루트에서 원하는 시나리오를 실행합니다.
 
 ```bash
+python3 -m agent.web
 python3 -m agent.run_all
 python3 -m agent.run data/scenario_takeover
 python3 -m agent.run data/scenario_shared
