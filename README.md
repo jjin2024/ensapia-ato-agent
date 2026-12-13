@@ -6,9 +6,10 @@
 
 **제출물:**
 
-- 코드 저장소: [GitHub 저장소](https://github.com/jjin2024/ensapia-ato-agent)
-- 시연 영상: [로컬 실행 영상 보기](https://drive.google.com/file/d/1QZr0eF5TjiAwHCfvpoU6ADLVF40ChM9G/view?usp=sharing)
+- 웹 데모 (주 제출 데모): [계정 도용 신고 초동 조사 에이전트](https://ensapia-ato-agent.onrender.com) — 무료 플랜이라 첫 접속 시 화면이 뜨기까지 수십 초 걸릴 수 있습니다.
+- 시연 영상 (보조 증거): [로컬 실행 영상 보기](https://drive.google.com/file/d/1QZr0eF5TjiAwHCfvpoU6ADLVF40ChM9G/view?usp=sharing)
 - 소개 PDF: [소개 PDF 보기](https://drive.google.com/file/d/1XLUI9belQ9kU76DZlDVYCXkqeXXgsIw9/view?usp=sharing)
+- 코드 저장소: [GitHub 저장소](https://github.com/jjin2024/ensapia-ato-agent)
 
 | 시나리오 | 판단 라벨 | 정답 일치 |
 |---|---|---|
@@ -16,9 +17,7 @@
 | 계정 공유 의심 | 계정 공유 의심 | 일치 |
 | 오신고 | 오신고 | 일치 |
 
-**데모:** 제출 기한 안에 배포를 완료하지 못해, 외부 패키지 없이 로컬에서 그대로 재현되는 실행 과정을 영상으로 제출합니다.
-
-**데모 영상:** [로컬 실행 영상 보기](https://drive.google.com/file/d/1QZr0eF5TjiAwHCfvpoU6ADLVF40ChM9G/view?usp=sharing)
+웹 데모가 주 제출 데모이며, 시연 영상은 같은 판단 로직이 로컬에서 재현됨을 보여 주는 보조 증거입니다.
 
 **한계:** 실제 운영 로그가 아닌 시나리오 기반 샘플 데이터로 검증했습니다.
 
@@ -60,7 +59,6 @@
 - 라벨 근거가 불확실하거나 부족하면 사람 검토 필요로 보냅니다.
 - 에이전트는 조치를 제안하고, 계정 보호나 아이템 복구 등 조치 실행은 사람이 합니다.
 - 도용, 계정 공유 의심, 오신고 세 시나리오가 구현되어 있습니다.
-- 데모 화면은 로컬 실행 영상으로 대체합니다.
 
 ## 6. 실행 방법
 
@@ -81,7 +79,8 @@ python3 -m agent.run data/scenario_false_report
 - 도용: [docs/examples/takeover.txt](docs/examples/takeover.txt)
 - 계정 공유 의심: [docs/examples/shared.txt](docs/examples/shared.txt)
 - 오신고: [docs/examples/false_report.txt](docs/examples/false_report.txt)
-- 데모 영상: [로컬 실행 영상 보기](https://drive.google.com/file/d/1QZr0eF5TjiAwHCfvpoU6ADLVF40ChM9G/view?usp=sharing)
+- 웹 데모 (주 제출 데모): [계정 도용 신고 초동 조사 에이전트](https://ensapia-ato-agent.onrender.com) — 무료 플랜이라 첫 접속 시 화면이 뜨기까지 수십 초 걸릴 수 있습니다.
+- 시연 영상 (보조 증거): [로컬 실행 영상 보기](https://drive.google.com/file/d/1QZr0eF5TjiAwHCfvpoU6ADLVF40ChM9G/view?usp=sharing) — 같은 판단 로직이 로컬에서 재현됨을 보여 줍니다.
 
 ## 8. 프로젝트 구조
 
