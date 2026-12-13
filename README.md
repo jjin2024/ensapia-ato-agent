@@ -7,7 +7,7 @@
 **제출물:**
 
 - 웹 데모 (주 제출 데모): [계정 도용 신고 초동 조사 에이전트](https://ensapia-ato-agent.onrender.com) — 무료 플랜이라 첫 접속 시 화면이 뜨기까지 수십 초 걸릴 수 있습니다.
-- 시연 영상 (보조 증거): [로컬 실행 영상 보기](https://drive.google.com/file/d/1QZr0eF5TjiAwHCfvpoU6ADLVF40ChM9G/view?usp=sharing)
+- 시연 영상 (보조 증거): [로컬 실행 영상 보기](https://drive.google.com/file/d/1CmkbwPN6QUJmMNTqT38P7ubxx689Fy9X/view?usp=sharing)
 - 소개 PDF: [소개 PDF 보기](https://drive.google.com/file/d/1XLUI9belQ9kU76DZlDVYCXkqeXXgsIw9/view?usp=sharing)
 - 코드 저장소: [GitHub 저장소](https://github.com/jjin2024/ensapia-ato-agent)
 
@@ -80,7 +80,7 @@ python3 -m agent.run data/scenario_false_report
 - 계정 공유 의심: [docs/examples/shared.txt](docs/examples/shared.txt)
 - 오신고: [docs/examples/false_report.txt](docs/examples/false_report.txt)
 - 웹 데모 (주 제출 데모): [계정 도용 신고 초동 조사 에이전트](https://ensapia-ato-agent.onrender.com) — 무료 플랜이라 첫 접속 시 화면이 뜨기까지 수십 초 걸릴 수 있습니다.
-- 시연 영상 (보조 증거): [로컬 실행 영상 보기](https://drive.google.com/file/d/1QZr0eF5TjiAwHCfvpoU6ADLVF40ChM9G/view?usp=sharing) — 같은 판단 로직이 로컬에서 재현됨을 보여 줍니다.
+- 시연 영상 (보조 증거): [로컬 실행 영상 보기](https://drive.google.com/file/d/1CmkbwPN6QUJmMNTqT38P7ubxx689Fy9X/view?usp=sharing) — 같은 판단 로직이 로컬에서 재현됨을 보여 줍니다.
 
 ## 8. 프로젝트 구조
 
