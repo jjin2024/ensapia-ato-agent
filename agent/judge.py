@@ -23,7 +23,8 @@ def judge(timeline: list[dict[str, Any]], access_summary: dict[str, Any], report
                    and row.get("relation_type") in ("친구", "거래")
                    and date.fromisoformat(row["start_date"]) <= incident_day for row in relation_rows)
 
-    # 미지 IP·기기 성공 직전 5분 동안 같은 조합의 실패가 5회 이상이면 집중 실패로 본다.
+    # 기존 분기에서 사용할 후보별 조건을 먼저 모아 단계 화면에도 같은 계산 결과를 제공한다.
+    takeover_candidates = []
     for success in new_success:
         detail = success["details"]
         success_time = datetime.fromisoformat(success["timestamp"])
@@ -33,24 +34,63 @@ def judge(timeline: list[dict[str, Any]], access_summary: dict[str, Any], report
                     and timedelta(0) <= success_time - datetime.fromisoformat(row["timestamp"]) <= timedelta(minutes=5)]
         near_transfers = [row for row in relevant_outbound if timedelta(0) <= datetime.fromisoformat(row["timestamp"]) - success_time <= timedelta(minutes=30)]
         first_time_recipients = [row for row in near_transfers if not is_related(row["details"].get("recipient_account", ""))]
+        takeover_candidates.append({
+            "success": success,
+            "failures": failures,
+            "near_transfers": near_transfers,
+            "first_time_recipients": first_time_recipients,
+        })
+
+    social_outbound = [row for row in relevant_outbound if is_related(row["details"].get("recipient_account", ""))]
+    has_failed_login = any(not row["details"].get("success") for row in logins)
+    unexpected = [row for row in own_transfers if row["details"].get("reason") not in ("판매", "삭제")]
+    all_known = all((row["details"].get("ip"), row["details"].get("device_id")) in normal_pairs for row in logins)
+
+    takeover_checks = [
+        {"name": "30일 이력에 없는 IP·기기에서 성공 로그인", "met": bool(new_success)},
+        {"name": "직전 5분 내 같은 IP·기기에서 로그인 실패 5회 이상", "met": any(len(row["failures"]) >= 5 for row in takeover_candidates)},
+        {"name": "성공 후 30분 내 신고 아이템이 관계없는 계정으로 이동", "met": any(row["first_time_recipients"] for row in takeover_candidates)},
+    ]
+    shared_checks = [
+        {"name": "30일 이력에 있는 IP·기기에서 성공 로그인", "met": bool(known_success)},
+        {"name": "피해 추정일 조회 구간에 로그인 실패 없음", "met": not has_failed_login},
+        {"name": "신고 아이템이 relations.json의 친구·거래 계정으로 이동", "met": bool(social_outbound)},
+    ]
+    false_report_checks = [
+        {"name": "조회 구간의 로그인 기록이 모두 30일 이력의 IP·기기", "met": all_known},
+        {"name": "신고 계정의 아이템 이동은 판매·삭제 기록뿐", "met": not unexpected},
+    ]
+    condition_checks = {
+        "도용": {"conditions": takeover_checks, "all_met": any(len(row["failures"]) >= 5 and row["first_time_recipients"] for row in takeover_candidates)},
+        "계정 공유 의심": {"conditions": shared_checks, "all_met": bool(known_success) and not has_failed_login and bool(social_outbound)},
+        "오신고": {"conditions": false_report_checks, "all_met": all_known and not unexpected},
+    }
+    condition_checks["사람 검토 필요"] = {
+        "conditions": [{"name": "앞선 판단 라벨의 모든 조건을 충족하지 않음", "met": not any(row["all_met"] for row in condition_checks.values())}],
+        "all_met": not any(row["all_met"] for row in condition_checks.values()),
+    }
+
+    # 미지 IP·기기 성공 직전 5분 동안 같은 조합의 실패가 5회 이상이면 집중 실패로 본다.
+    for candidate in takeover_candidates:
+        success = candidate["success"]
+        failures = candidate["failures"]
+        near_transfers = candidate["near_transfers"]
+        first_time_recipients = candidate["first_time_recipients"]
         if len(failures) >= 5 and first_time_recipients:
             core = [_condition("30일 이력에 없는 IP·기기에서 성공 로그인", [success]), _condition("성공 로그인 직전 같은 IP·기기에서 로그인 실패 집중", failures), _condition("로그인 직후 신고 아이템이 관계 이력에 없는 계정으로 이동", first_time_recipients)]
             refs = [_evidence(row) for row in failures[1:] + near_transfers[1:]]
             refs.extend(_evidence(row) for row in events if row["source"] == "account_events.json")
-            return _result("도용", core, refs, ["계정 보호를 위해 비밀번호 재설정과 추가 인증을 안내합니다.", "아이템 이동 내역과 수신 계정을 보존해 담당자가 복구 가능성을 확인하도록 합니다."], ["신고자 본인 확인 후 계정 접근 및 아이템 복구 여부를 최종 결정합니다.", "수신 계정과 비밀번호 변경이 신고자 승인 없이 발생했는지 확인합니다."], "신고 내용을 확인했습니다. 계정 접근과 아이템 이동 기록을 조사 중이며, 본인 확인 후 보호 및 복구 가능성을 안내드리겠습니다.", _rationales("도용", report, events, access_summary, relations, success=success, transfer=first_time_recipients[0]))
+            return _result("도용", core, refs, ["계정 보호를 위해 비밀번호 재설정과 추가 인증을 안내합니다.", "아이템 이동 내역과 수신 계정을 보존해 담당자가 복구 가능성을 확인하도록 합니다."], ["신고자 본인 확인 후 계정 접근 및 아이템 복구 여부를 최종 결정합니다.", "수신 계정과 비밀번호 변경이 신고자 승인 없이 발생했는지 확인합니다."], "신고 내용을 확인했습니다. 계정 접근과 아이템 이동 기록을 조사 중이며, 본인 확인 후 보호 및 복구 가능성을 안내드리겠습니다.", _rationales("도용", report, events, access_summary, relations, success=success, transfer=first_time_recipients[0]), condition_checks)
 
-    if known_success and not any(not row["details"].get("success") for row in logins):
-        social_outbound = [row for row in relevant_outbound if is_related(row["details"].get("recipient_account", ""))]
+    if known_success and not has_failed_login:
         if social_outbound:
             first_transfer_time = min(datetime.fromisoformat(row["timestamp"]) for row in social_outbound)
             incident_successes = [row for row in known_success if timedelta(0) <= first_transfer_time - datetime.fromisoformat(row["timestamp"]) <= timedelta(minutes=30)]
             selected_success = incident_successes[-1:] or known_success[:1]
             core = [_condition("30일 이력에 있는 IP·기기에서 실패 없이 성공 로그인", selected_success), _condition("relations.json에서 친구·거래 관계가 확인된 계정으로 신고 아이템 이동", social_outbound)]
             refs = [_evidence(row) for row in known_success[1:] + social_outbound[1:]]
-            return _result("계정 공유 의심", core, refs, ["계정 공유 여부와 거래 상대와의 관계를 확인합니다.", "계정 보안 수칙 및 비밀번호 변경을 안내합니다."], ["거래가 본인 동의로 이루어졌는지 신고자에게 확인합니다."], "접속과 아이템 이동이 기존 이용 패턴과 유사합니다. 계정 공유 및 거래 동의 여부를 확인하기 위해 추가 정보를 부탁드립니다.", _rationales("계정 공유 의심", report, events, access_summary, relations, transfer=social_outbound[0]))
+            return _result("계정 공유 의심", core, refs, ["계정 공유 여부와 거래 상대와의 관계를 확인합니다.", "계정 보안 수칙 및 비밀번호 변경을 안내합니다."], ["거래가 본인 동의로 이루어졌는지 신고자에게 확인합니다."], "접속과 아이템 이동이 기존 이용 패턴과 유사합니다. 계정 공유 및 거래 동의 여부를 확인하기 위해 추가 정보를 부탁드립니다.", _rationales("계정 공유 의심", report, events, access_summary, relations, transfer=social_outbound[0]), condition_checks)
 
-    unexpected = [row for row in own_transfers if row["details"].get("reason") not in ("판매", "삭제")]
-    all_known = all((row["details"].get("ip"), row["details"].get("device_id")) in normal_pairs for row in logins)
     if all_known and not unexpected:
         incident_day = date.fromisoformat(report["suspected_incident_date"])
         routine_logins = [row for row in logins if row["details"].get("success") and datetime.fromisoformat(row["timestamp"]).date() == incident_day]
@@ -60,10 +100,10 @@ def judge(timeline: list[dict[str, Any]], access_summary: dict[str, Any], report
         if own_transfers:
             core.append(_condition("본인 판매·삭제 기록만 확인됨", own_transfers))
         refs = [_evidence(row) for row in routine_logins[1:] + own_transfers[1:]]
-        return _result("오신고", core, refs, ["로그상 도용 징후는 확인되지 않았습니다.", "신고된 아이템의 보유·판매·삭제 내역을 신고자와 대조합니다."], ["아이템 목록과 계정 보유 내역이 일치하는지 확인합니다."], "현재 확인된 접속 및 이동 기록에서는 비정상 징후가 뚜렷하지 않습니다. 아이템 내역을 추가 확인한 뒤 안내드리겠습니다.", _rationales("오신고", report, events, access_summary, relations, transfer=next((row for row in relevant_outbound if row["details"].get("reason") == "판매"), None)))
+        return _result("오신고", core, refs, ["로그상 도용 징후는 확인되지 않았습니다.", "신고된 아이템의 보유·판매·삭제 내역을 신고자와 대조합니다."], ["아이템 목록과 계정 보유 내역이 일치하는지 확인합니다."], "현재 확인된 접속 및 이동 기록에서는 비정상 징후가 뚜렷하지 않습니다. 아이템 내역을 추가 확인한 뒤 안내드리겠습니다.", _rationales("오신고", report, events, access_summary, relations, transfer=next((row for row in relevant_outbound if row["details"].get("reason") == "판매"), None)), condition_checks)
 
     evidence = [_evidence(row) for row in (*new_success, *known_success, *own_transfers)]
-    return _result("사람 검토 필요", [], _unique(evidence), ["자동 판정 근거가 충분하지 않아 로그와 신고 내용을 추가 대조합니다."], ["접속 이력, 아이템 이동의 본인 승인 여부, 신고 아이템 식별 정보를 담당자가 확인합니다."], "신고를 접수했으며, 현재 기록만으로는 상황을 확정하기 어려워 담당자가 추가 확인 후 안내드리겠습니다.", _rationales("사람 검토 필요"))
+    return _result("사람 검토 필요", [], _unique(evidence), ["자동 판정 근거가 충분하지 않아 로그와 신고 내용을 추가 대조합니다."], ["접속 이력, 아이템 이동의 본인 승인 여부, 신고 아이템 식별 정보를 담당자가 확인합니다."], "신고를 접수했으며, 현재 기록만으로는 상황을 확정하기 어려워 담당자가 추가 확인 후 안내드리겠습니다.", _rationales("사람 검토 필요"), condition_checks)
 
 
 def _rationales(label: str, report: dict[str, Any], events: list[dict[str, Any]], access_summary: dict[str, Any], relations: dict[str, Any], success: dict[str, Any] | None = None, transfer: dict[str, Any] | None = None) -> tuple[list[str], str]:
@@ -102,8 +142,8 @@ def _rationales(label: str, report: dict[str, Any], events: list[dict[str, Any]]
     return [line for line in checks if not line.startswith(f"{label} 아님:")], reverse
 
 
-def _result(label: str, core: list[dict[str, Any]], refs: list[dict[str, Any]], actions: list[str], review: list[str], response: str, rationales: tuple[list[str], str]) -> dict[str, Any]:
-    return {"label": label, "핵심 근거": core, "참고 기록": _unique(refs), "action_plan": actions, "human_review": review, "response_draft": response, "다른 라벨이 아닌 이유": rationales[0], "오판 시 확인할 로그": rationales[1]}
+def _result(label: str, core: list[dict[str, Any]], refs: list[dict[str, Any]], actions: list[str], review: list[str], response: str, rationales: tuple[list[str], str], condition_checks: dict[str, Any]) -> dict[str, Any]:
+    return {"label": label, "핵심 근거": core, "참고 기록": _unique(refs), "action_plan": actions, "human_review": review, "response_draft": response, "다른 라벨이 아닌 이유": rationales[0], "오판 시 확인할 로그": rationales[1], "condition_checks": condition_checks}
 
 
 def _condition(reason: str, rows: list[dict[str, Any]]) -> dict[str, Any]:

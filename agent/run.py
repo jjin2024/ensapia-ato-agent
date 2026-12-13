@@ -7,6 +7,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from agent.judge import judge
+from agent.presentation import format_condition
 from agent.timeline import build_timeline, read_json
 
 
@@ -37,7 +38,7 @@ def _format_report(report: dict, timeline: list[dict], decision: dict) -> str:
              f"피해 아이템: {', '.join(item['name'] for item in report.get('missing_items', [])) or '기재 없음'}",
              "", "[판단 라벨]", decision["label"], "", "[핵심 근거]"]
     core = decision.get("핵심 근거", [])
-    lines.extend(f"- {_format_condition(condition)}" for condition in core)
+    lines.extend(f"- {format_condition(condition)}" for condition in core)
     if not core:
         lines.append("- 판정을 확정할 핵심 근거가 부족합니다.")
     lines.extend(["", "[조치안]"])
@@ -51,32 +52,6 @@ def _format_report(report: dict, timeline: list[dict], decision: dict) -> str:
     today_events = [event for event in timeline if datetime.fromisoformat(event["timestamp"]).date() == incident_day]
     lines.extend(_timeline_lines(today_events))
     return "\n".join(lines)
-
-
-def _format_condition(condition: dict) -> str:
-    records = condition.get("records", [])
-    if not records:
-        return condition["판정 조건"]
-    times = [datetime.fromisoformat(row["timestamp"]) for row in records]
-    first, last = min(times), max(times)
-    span = _format_span(first, last)
-    details = [row["detail"] for row in records]
-    source = details[0]
-    if "실패 집중" in condition["판정 조건"]:
-        count = len(records)
-        region = source.get("country_region", "알 수 없는 지역")
-        device = "처음 보는 기기" if "이력에 없는" in condition["판정 조건"] else source.get("device_id", "기기 정보 없음")
-        return f"{span} {region}·{device}에서 로그인 실패 {count}회"
-    if "신고 아이템" in condition["판정 조건"]:
-        recipients = sorted({item.get("recipient_account", "알 수 없음") for item in details})
-        names = [item.get("item_name", item.get("item_id", "아이템")) for item in details]
-        recipient_desc = "친구·거래 관계가 확인된 계정" if "관계가 확인된" in condition["판정 조건"] else "처음 보는 계정"
-        return f"{span} 신고 아이템 {len(records)}개 모두 {recipient_desc} {', '.join(recipients)}로 이동 ({', '.join(names)})"
-    if "이력에 없는 IP·기기" in condition["판정 조건"]:
-        return f"{span} 30일 이력에 없는 IP {source.get('ip', '정보 없음')}·처음 보는 기기 {source.get('device_id', '정보 없음')}에서 로그인 성공"
-    if "실패 없이 성공 로그인" in condition["판정 조건"]:
-        return f"{span} 30일 이력에 있는 IP {source.get('ip')}·기기 {source.get('device_id')}에서 실패 없이 로그인 성공"
-    return f"{span} {condition['판정 조건']} ({len(records)}건)"
 
 
 def _timeline_lines(events: list[dict]) -> list[str]:
