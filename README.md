@@ -4,6 +4,12 @@
 
 **실행:** `python3 -m agent.run_all`
 
+**제출물:**
+
+- 코드 저장소: [GitHub 저장소](https://github.com/jjin2024/ensapia-ato-agent)
+- 시연 영상: [로컬 실행 영상 보기](https://drive.google.com/file/d/1QZr0eF5TjiAwHCfvpoU6ADLVF40ChM9G/view?usp=sharing)
+- 소개 PDF: [소개 PDF 보기](https://drive.google.com/file/d/1XLUI9belQ9kU76DZlDVYCXkqeXXgsIw9/view?usp=sharing)
+
 | 시나리오 | 판단 라벨 | 정답 일치 |
 |---|---|---|
 | 도용 | 도용 | 일치 |
@@ -11,6 +17,8 @@
 | 오신고 | 오신고 | 일치 |
 
 **데모:** 제출 기한 안에 배포를 완료하지 못해, 외부 패키지 없이 로컬에서 그대로 재현되는 실행 과정을 영상으로 제출합니다.
+
+**데모 영상:** [로컬 실행 영상 보기](https://drive.google.com/file/d/1QZr0eF5TjiAwHCfvpoU6ADLVF40ChM9G/view?usp=sharing)
 
 **한계:** 실제 운영 로그가 아닌 시나리오 기반 샘플 데이터로 검증했습니다.
 
@@ -72,7 +80,7 @@ python3 -m agent.run data/scenario_false_report
 - 도용: [docs/examples/takeover.txt](docs/examples/takeover.txt)
 - 계정 공유 의심: [docs/examples/shared.txt](docs/examples/shared.txt)
 - 오신고: [docs/examples/false_report.txt](docs/examples/false_report.txt)
-- 데모 영상: 링크 추가 예정
+- 데모 영상: [로컬 실행 영상 보기](https://drive.google.com/file/d/1QZr0eF5TjiAwHCfvpoU6ADLVF40ChM9G/view?usp=sharing)
 
 ## 8. 프로젝트 구조
 
